@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel Fishy Cheat Sheet: Adding Videos · Reel Fishy 1.2.0</title>
+<style>
+@page {
+  margin: 0;
+  size: letter;
+}
+:root {
+  --cream: #f6f1ec;
+  --ink: #1f1f1c;
+  --muted: #55524c;
+  --orange: #f77605;
+  --orange-text: #b04a00;
+  --purple: #721a82;
+  --rule: #d9d3cc;
+  --teal: #05b5c3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{color:var(--ink);font-family:Carlito,Calibri,sans-serif;font-size:10pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{height:11in;overflow:hidden;page-break-after:always;position:relative;width:8.5in}
+.page:last-child{page-break-after:auto}
+.inner{padding:0 .7in}
+h1,h2,h3,.sans{font-family:"Liberation Sans",Arial,sans-serif}
+h2{color:var(--purple);font-size:15pt;margin:0 0 .45rem}
+p{margin:0}
+code{background:#efe9e2;border-radius:3px;font-family:"Liberation Mono",monospace;font-size:8.5pt;padding:0 .2em}
+.brand{font-family:"Liberation Sans",Arial,sans-serif;font-size:7.5pt;font-weight:700;position:absolute;right:.7in;top:.32in}
+/* Header */
+.mast{background:#000;height:1.85in;position:relative}
+.mast .brand{color:#fff}
+.mast-logo{left:50%;position:absolute;top:.16in;transform:translateX(-50%);width:1.85in}
+.mast-logo img{display:block;width:100%}
+.mast-logo .fish{margin:0 auto;width:78%}
+.mast-logo .text{margin-top:.04in}
+.wave{bottom:-.2in;left:0;position:absolute;width:100%}
+.titleblock{padding-top:.3in;text-align:center}
+.eyebrow{color:var(--orange-text);font-family:"Liberation Sans",Arial,sans-serif;font-size:8.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:23pt;margin:.06in 0 .04in}
+.sub{color:var(--purple);font-size:13pt}
+.ver{color:var(--muted);font-size:8.5pt;margin-top:.05in}
+.lead{background:var(--cream);border-left:5px solid var(--orange);border-radius:0 6px 6px 0;font-size:10pt;margin:.14in 0 .16in;padding:.09in .16in}
+/* Anatomy */
+.n{align-items:center;background:var(--orange);border:2px solid #fff;border-radius:50%;box-shadow:0 1px 2px rgb(0 0 0/.3);color:#fff;display:inline-flex;flex:none;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.5pt;font-weight:700;height:.21in;justify-content:center;width:.21in}
+.cap{text-align:center;color:var(--muted);font-size:7.5pt;font-style:italic;margin-top:.06in}
+table{border-collapse:collapse;font-size:8.4pt;line-height:1.3;width:100%}
+th{background:var(--ink);color:#fff;font-family:"Liberation Sans",Arial,sans-serif;font-size:8pt;padding:.05in .08in;text-align:left}
+th:first-child{border-radius:5px 0 0 0}
+th:last-child{border-radius:0 5px 0 0}
+td{border-bottom:1px solid var(--rule);padding:.04in .08in;vertical-align:top}
+tr:nth-child(even) td{background:var(--cream)}
+/* Words */
+.words{display:grid;gap:.09in .22in;grid-template-columns:repeat(3,1fr);margin-top:.04in}
+.words div{border-left:3px solid var(--purple);font-size:8.5pt;line-height:1.3;padding-left:.09in}
+.words b{display:block;font-size:9.5pt}
+.over{border-top:2px dotted #c9c2b9;color:var(--purple);font-weight:700;margin-top:.16in;padding-top:.07in;text-align:right}
+.over svg{vertical-align:middle}
+/* Page 2 */
+.p2{padding-top:.55in}
+.sec{margin-top:.16in}
+.cols{display:grid;gap:.3in;grid-template-columns:1fr 1fr}
+.vidnote{color:var(--muted);font-size:8.5pt;margin-top:.06in}
+.check{list-style:none;margin:0;padding:0}
+.check li{font-size:8.6pt;margin:0 0 .03in;padding-left:.24in;position:relative}
+.check li::before{border:1.3px solid var(--ink);border-radius:3px;content:"";height:.12in;left:0;position:absolute;top:.025in;width:.12in}
+.dl{display:grid;font-size:8.8pt;gap:.04in .12in;grid-template-columns:auto 1fr;margin:0}
+.dl dt{color:var(--purple);font-weight:700}
+.dl dd{margin:0}
+.pics{align-items:start;display:grid;gap:.25in;grid-template-columns:1.45fr 1fr}
+.small{font-size:9pt}
+.tip{align-items:center;background:var(--cream);border-radius:8px;display:flex;flex-direction:column;font-size:9pt;gap:.08in;padding:.12in .16in;text-align:center}
+.tip img{border:3px solid var(--orange);border-radius:50%;flex:none;height:.7in;object-fit:cover;width:.7in}
+.crew{align-items:center;background:var(--ink);border-radius:10px;color:#f3eee8;display:flex;font-size:9.5pt;gap:.2in;margin-top:.18in;padding:.12in .2in .12in .16in}
+.crew figure{flex:none;margin:0;position:relative;text-align:center}
+.crew img{border:3px solid var(--orange);border-radius:50%;display:block;height:.85in;object-fit:cover;width:.85in}
+.crew figcaption{background:#fff;border-radius:4px;bottom:-.06in;color:var(--ink);font-family:"Liberation Sans",Arial,sans-serif;font-size:6.5pt;font-weight:700;left:50%;padding:.01in .06in;position:absolute;transform:translateX(-50%);white-space:nowrap}
+.crew b{color:var(--orange)}
+.wrasse{bottom:.17in;position:absolute;right:1.55in;width:.62in}
+.trouble td:first-child{width:1.8in}
+.trouble td:last-child{width:2.2in}
+.foot{bottom:.32in;color:var(--muted);display:flex;font-size:7.5pt;justify-content:space-between;left:.7in;position:absolute;right:.7in}
+/* Reel Fishy */
+.shot{margin:.04in auto 0;position:relative;width:5.15in}
+.shot img{border-radius:8px;box-shadow:0 2px 6px rgb(0 0 0/.25);display:block;width:100%}
+.shot .n{position:absolute;transform:translate(-50%,-50%)}
+.parts{display:grid;gap:.05in .25in;grid-template-columns:1fr 1fr;margin-top:.12in}
+.parts div{align-items:flex-start;display:flex;font-size:8.4pt;gap:.08in;line-height:1.28}
+.parts .n{margin-top:.01in}
+.parts b.f{color:var(--purple)}
+.keys{display:grid;font-size:8.6pt;gap:.035in .1in;grid-template-columns:auto 1fr;margin:0}
+.keys dt{font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;font-weight:700;white-space:nowrap}
+.keys dd{margin:0}
+kbd{background:#fff;border:1px solid #bdb5ab;border-bottom-width:2px;border-radius:3px;font-family:"Liberation Sans",Arial,sans-serif;font-size:7pt;padding:0 .04in}
+.src td:first-child{width:.95in}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page">
+  <header class="mast">
+    <span class="brand">Chaotic Fish Design</span>
+    <div class="mast-logo"><img class="fish" src="logo-fish.png" alt=""><img class="text" src="logo-text.png" alt="Chaotic Fish Design Studio"></div>
+    <svg class="wave" viewBox="0 0 850 30" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H850V12C780 26 720 4 640 14S500 28 420 14 280 2 200 14 70 26 0 12Z" fill="#721a82"/>
+      <path d="M0 0H850V7C780 20 720 0 640 9S500 22 420 9 280 -3 200 9 70 20 0 7Z" fill="#f77605"/>
+      <path d="M0 0H850V3C780 15 720 -4 640 5S500 17 420 5 280 -7 200 5 70 15 0 3Z" fill="#000"/>
+    </svg>
+  </header>
+
+  <div class="inner">
+    <div class="titleblock">
+      <div class="eyebrow">Cheat sheet · keep it by the keyboard</div>
+      <h1>Adding videos with Reel Fishy</h1>
+      <div class="sub">For people who put videos in articles</div>
+      <div class="ver">Reel Fishy 1.2.0 · 17 November 2026</div>
+    </div>
+
+    <p class="lead"><b>Reel Fishy is the video player</b> for articles. One tag, <code>{reelfishy …}</code>, becomes a player with captions, a searchable transcript and share links. The <b>Reel Fishy</b> button builds it for you (TinyMCE: <b>CMS Content</b> menu; other editors: under the editor).</p>
+
+    <h2>Anatomy of a player</h2>
+    <div class="shot"><img src="anat.png" alt="A Reel Fishy player, paused, with captions, a hotspot label, chapter sections on the seek bar and the transcript open beside it"><span class="n" style="left:28.9%;top:31.5%">1</span><span class="n" style="left:51.5%;top:3.2%">2</span><span class="n" style="left:11.4%;top:70.8%">3</span><span class="n" style="left:43.5%;top:82.6%">4</span><span class="n" style="left:37.4%;top:99.5%">5</span><span class="n" style="left:41.5%;top:99.5%">6</span><span class="n" style="left:45.6%;top:99.5%">7</span><span class="n" style="left:65.3%;top:59.8%">8</span></div>
+
+    <div class="parts">
+      <div><span class="n">1</span><p><b class="f">Video</b> (required): a file (<b>Browse…</b>), or a YouTube, Vimeo or TikTok link. <b class="f">Poster image</b> shows until play.</p></div>
+      <div><span class="n">2</span><p><b class="f">Hotspots (.vtt)</b> Clickable labels in a corner at set times: a page, another site, or a jump to a time.</p></div>
+      <div><span class="n">3</span><p><b class="f">Captions (.vtt or .srt)</b> Captions, and the transcript too. Several languages: <code>en:clip.vtt; es:clip-es.vtt</code></p></div>
+      <div><span class="n">4</span><p><b class="f">Chapters (.vtt)</b> Splits the seek bar into named sections.</p></div>
+      <div><span class="n">5</span><p><b class="f">Share</b> (nothing to fill in): a link to this moment or a clip, or the frame saved as a picture.</p></div>
+      <div><span class="n">6</span><p><b class="f">Playback speeds</b> (Advanced): tap the speed button to change speed; hold it for the list.</p></div>
+      <div><span class="n">7</span><p><b class="f">CC</b> comes with captions. Tap for on and off; hold for language, size and background.</p></div>
+      <div><span class="n">8</span><p><b class="f">Transcript open</b> (Behavior): the transcript, from the captions. Search it, or click a line to jump.</p></div>
+    </div>
+
+    <h2 style="margin-top:.14in">Words on this sheet</h2>
+    <div class="words">
+      <div><b>Tag</b>The <code>{reelfishy …}</code> text. Select it and click the button to change it.</div>
+      <div><b>VTT</b>A text file of times and lines: captions, chapters, hotspots.</div>
+      <div><b>Poster</b>The picture before play. Give every video one.</div>
+      <div><b>Video ID</b>A short name like <code>barn-tour</code>, used by share links.</div>
+      <div><b>Privacy screen</b>YouTube, Vimeo and TikTok wait behind it until play.</div>
+      <div><b>Mini player</b>The corner player, while scrolling or on the next page.</div>
+    </div>
+
+    <div class="over">Over the page: which video to use, a Save checklist, keys, and where lost videos go
+      <svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7c5-6 9-6 14 0s9 6 14 0m-4-4 4 4-4 4" fill="none" stroke="#f77605" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+  <span class="brand" style="color:var(--purple)">Chaotic Fish Design</span>
+  <div class="inner p2">
+
+    <h2>Which video, in plain terms</h2>
+    <table class="src">
+      <thead><tr><th>Video</th><th>What to paste or pick</th><th>Captions and transcript</th><th>Good to know</th></tr></thead>
+      <tbody>
+        <tr><td><b>Video file</b></td><td><b>Browse…</b> for an MP4 or WebM</td><td>Your .vtt or .srt</td><td>Every feature works. The best choice.</td></tr>
+        <tr><td><b>YouTube</b></td><td>Any YouTube link, Shorts too</td><td>Yours; theirs stay in their player</td><td>Shorts turn tall (9:16) by themselves.</td></tr>
+        <tr><td><b>Vimeo</b></td><td>Any Vimeo link, unlisted too</td><td>Yours; theirs stay in their player</td><td>Speed: some accounts only.</td></tr>
+        <tr><td><b>TikTok</b></td><td>The full link (the button expands short ones)</td><td>Your file</td><td>Mute only; no speed control.</td></tr>
+      </tbody>
+    </table>
+    <p class="vidnote small">YouTube, Vimeo and TikTok play in their own player, with the Reel Fishy bar below it. They wait behind a privacy screen until a visitor presses play, so add a <b>Poster image</b>, or the screen is a plain dark panel.</p>
+
+    <div class="cols sec">
+      <div>
+        <h2>Before you press Save</h2>
+        <ul class="check">
+          <li><b>Poster image</b> is set</li>
+          <li><b>Name for screen readers</b> says what it is (<i>Barn tour</i>, not <i>video</i>)</li>
+          <li>Several caption files each start with a language: <code>en:</code>, <code>es:</code></li>
+          <li>A <b>Video ID</b> on anything people may share</li>
+          <li>End screen buttons have text <i>and</i> a link: a page, <code>https://</code>, <code>mailto:</code> or <code>tel:</code></li>
+          <li>Big file? Consider <b>Load on click</b> (Behavior)</li>
+          <li>In a Custom module, <b>Prepare Content</b> is on</li>
+          <li>Preview the article and press play once</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Keys visitors can use</h2>
+        <dl class="keys">
+          <dt><kbd>Space</kbd> <kbd>K</kbd></dt><dd>Play / pause</dd>
+          <dt><kbd>J</kbd> <kbd>L</kbd> · <kbd>←</kbd> <kbd>→</kbd></dt><dd>Back / forward 10 s · 5 s</dd>
+          <dt><kbd>C</kbd> · <kbd>T</kbd> · <kbd>D</kbd></dt><dd>Captions · transcript · audio description</dd>
+          <dt><kbd>/</kbd></dt><dd>Search the transcript</dd>
+          <dt><kbd>S</kbd> · <kbd>I</kbd> <kbd>O</kbd></dt><dd>Share · mark a clip's start and end</dd>
+          <dt><kbd>,</kbd> <kbd>.</kbd></dt><dd>Back / forward one frame</dd>
+          <dt><kbd>&lt;</kbd> <kbd>&gt;</kbd></dt><dd>Slower / faster</dd>
+          <dt><kbd>W</kbd> · <kbd>F</kbd> · <kbd>M</kbd></dt><dd>Theater · fullscreen · mute</dd>
+        </dl>
+        <p class="small" style="color:var(--muted);margin-top:.06in">Click the player first, so it's listening.</p>
+      </div>
+    </div>
+
+    <div class="pics sec">
+    <div>
+    <h2>Several videos, one player</h2>
+    <p class="small">Tick <b>Playlist</b> at the top of the popup. Fill in a video, press <b>Add to playlist</b>, repeat, then <b>Insert playlist</b>. Visitors get one player with a track list under it, and <i>Up next</i> when a video ends. The Look and Behavior settings apply to the whole playlist; each video keeps its own files and Video ID.</p>
+    </div>
+    <div class="tip">
+      <img src="kokido.jpg" alt="">
+      <p><b>Link to a moment:</b> <code>#rf=barn-tour&amp;t=90</code> on the page's address opens <code>barn-tour</code> at 1:30.</p>
+    </div>
+    </div>
+
+    <h2 class="sec">Where did my video go?</h2>
+    <table class="trouble">
+      <thead><tr><th>You see</th><th>Probably because</th><th>Try this</th></tr></thead>
+      <tbody>
+        <tr><td><b>The tag shows as text</b></td><td>The plugin is off, or a Custom module lacks Prepare Content</td><td>Ask your site admin</td></tr>
+        <tr><td><b>"YouTube videos are turned off on this site"</b></td><td>That service is switched off in the plugin</td><td>Ask your admin, or use a file</td></tr>
+        <tr><td><b>No CC button</b></td><td>Wrong captions path, or not a .vtt / .srt</td><td>Browse for the file again</td></tr>
+        <tr><td><b>Browse doesn't list my .vtt</b></td><td>The Media Manager isn't set up for them</td><td>Type the path, or ask your admin</td></tr>
+        <tr><td><b>Save frame says no</b></td><td>The video file lives on another site</td><td>Use a copy on your own site</td></tr>
+        <tr><td><b>My change doesn't show</b></td><td>The page is cached</td><td>System › Clear Cache, then reload</td></tr>
+      </tbody>
+    </table>
+
+    <div class="crew">
+      <figure><img src="tancho.jpg" alt=""><figcaption>Tancho approves.</figcaption></figure>
+      <p><b>The sparkles are on purpose.</b> A burst on play, a glow in the video's colours, confetti at the end. Turn them off for one video in the popup's Look group, or for the whole site in the plugin. Visitors whose device asks for less motion never see them anyway.</p>
+    </div>
+  </div>
+  <img class="wrasse" src="wrasse.png" alt="">
+  <div class="foot"><span>Reel Fishy Cheat Sheet: Adding Videos · Reel Fishy 1.2.0</span><span>Page <b>2</b> of 2</span></div>
+</section>
+
+</body>
+</html>
