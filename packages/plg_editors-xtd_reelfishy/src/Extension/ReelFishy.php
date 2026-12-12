@@ -34,6 +34,7 @@ final class ReelFishy extends CMSPlugin implements SubscriberInterface
     /** Popup strings sent to the browser. */
     private const STRINGS = [
         'TITLE', 'NOT_ENABLED', 'EDITING', 'INSERT', 'UPDATE', 'CANCEL', 'RESET', 'CHANGED', 'TAG',
+        'COPY', 'COPIED', 'COPY_FAIL', 'INSERT_FAIL', 'INSERT_FAIL_COPIED',
         'GROUP_FILES', 'GROUP_LOOK', 'GROUP_BEHAVIOR', 'GROUP_ADVANCED', 'GROUP_HINT',
         'SRC', 'SRC_HINT', 'SRC_REQUIRED', 'POSTER', 'CAPTIONS', 'CHAPTERS', 'TRANSCRIPT', 'TRANSCRIPT_HINT', 'LABEL', 'LABEL_HINT',
         'ICONS', 'ICONS_FISHY', 'ICONS_CLASSIC', 'ICONS_MINIMAL', 'SPARKLES',
@@ -52,7 +53,7 @@ final class ReelFishy extends CMSPlugin implements SubscriberInterface
         'CAPTIONS_HINT', 'DESCRIPTIONS', 'DESCRIPTIONS_HINT', 'DESCRIPTIONS_ON',
         'END_SCREEN', 'END_MESSAGE', 'END_HINT', 'END_BUTTON', 'END_URL', 'END_BUTTON_2', 'END_URL_2', 'XX_HINT',
         'PL_ON', 'PL_TITLE', 'PL_TITLE_HINT', 'PL_EMPTY', 'PL_ADD', 'PL_SAVE', 'PL_NEW', 'PL_UP', 'PL_DOWN', 'PL_EDIT', 'PL_REMOVE', 'PL_INSERT', 'PL_UPDATE',
-        'THUMBNAILS', 'THUMBNAILS_HINT', 'HOTSPOTS', 'HOTSPOTS_HINT', 'GLOW', 'CONFETTI', 'THEATER', 'PREVIEWS', 'HOVER_PREVIEW', 'FRAME_TOOLS', 'END_URL_HINT', 'END_LEAD', 'END_LEAD_HINT',
+        'THUMBNAILS', 'THUMBNAILS_HINT', 'HOTSPOTS', 'HOTSPOTS_HINT', 'GLOW', 'CONFETTI', 'THEATER', 'PREVIEWS', 'LOOK', 'LOOK_CLEAN', 'LOOK_APPROPRIATE', 'LOOK_HINT', 'HOVER_PREVIEW', 'FRAME_TOOLS', 'END_URL_HINT', 'END_LEAD', 'END_LEAD_HINT',
     ];
 
     public static function getSubscribedEvents(): array
@@ -123,6 +124,7 @@ final class ReelFishy extends CMSPlugin implements SubscriberInterface
             'embeds'   => ['youtube' => $on('allow_youtube', 1), 'vimeo' => $on('allow_vimeo', 1), 'tiktok' => $on('allow_tiktok', 1)],
             'defaults' => [
                 'icons'           => (string) $p->get('icons', 'fishy'),
+                'look'            => preg_match('/^\s*appropriate([-_ ]?chaos)?\s*$/i', (string) $p->get('look', '')) ? 'appropriate-chaos' : 'clean-chaos',
                 'sparkles'        => $on('sparkles', 1),
                 'loader'          => \in_array($loader, ['fish', 'ring'], true) ? $loader : 'auto',
                 'play-image'      => explode('#', (string) $p->get('play_image', ''), 2)[0],

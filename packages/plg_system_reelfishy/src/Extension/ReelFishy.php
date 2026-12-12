@@ -36,7 +36,7 @@ final class ReelFishy extends CMSPlugin implements SubscriberInterface
         'transcript-file', 'video-id', 'end', 'loop', 'lazy', 'aspect',
         'descriptions', 'descriptions-on', 'end-screen', 'end-message', 'end-button', 'end-url', 'end-button-2', 'end-url-2',
         'end-lead', 'thumbnails', 'hotspots', 'glow', 'confetti', 'theater', 'previews',
-        'hover-preview', 'frame-tools',
+        'hover-preview', 'frame-tools', 'look',
     ];
 
     /** Per-video attributes a playlist keeps for each of its videos. */
@@ -182,6 +182,7 @@ final class ReelFishy extends CMSPlugin implements SubscriberInterface
             'frameTools'     => (int) $p->get('frame_tools', 1) === 1,
             'glow'           => (int) $p->get('glow', 1) === 1,
             'hoverPreview'   => (int) $p->get('hover_preview', 1) === 1,
+            'look'           => self::look((string) $p->get('look', 'clean-chaos')),
             'icons'          => preg_replace('/[^a-z0-9_-]/i', '', (string) $p->get('icons', 'fishy')) ?: 'fishy',
             'lazy'           => $p->get('lazy', 'off') === 'click' ? 'click' : 'off',
             'loader'         => \in_array($p->get('loader', 'auto'), ['fish', 'ring'], true) ? $p->get('loader') : 'auto',
@@ -347,6 +348,8 @@ final class ReelFishy extends CMSPlugin implements SubscriberInterface
                 if (!preg_match('/^\d{1,2}(\.\d)?$/', $value) || (float) $value > 15) {
                     continue;
                 }
+            } elseif ($key === 'look') {
+                $value = self::look($value);
             } elseif ($key === 'hover-preview') {
                 // on / off, or the time the preview starts at: 12, 1:30
                 if (!preg_match('/^(on|off|yes|no|true|false|\d+(\.\d+)?|\d+:\d{1,2}(:\d{1,2})?(\.\d+)?)$/i', $value)) {
@@ -495,6 +498,15 @@ final class ReelFishy extends CMSPlugin implements SubscriberInterface
         $first = trim(explode(';', $value)[0]);
 
         return preg_match('#^[a-z]{2,3}(?:-[a-z0-9]{2,8})*:(?!//)(.+)$#i', $first, $m) ? trim($m[1]) : $first;
+    }
+
+    /**
+     * The canonical look id: 'appropriate-chaos', or 'clean-chaos' for everything else
+     * (including the CFD family's older names 'chaos' and 'chaotic').
+     */
+    public static function look(string $value): string
+    {
+        return preg_match('/^\s*appropriate([-_ ]?chaos)?\s*$/i', $value) ? 'appropriate-chaos' : 'clean-chaos';
     }
 
     /** Makes site-relative paths absolute to the site root; rejects script URLs; keeps mailto:, tel: and sms: links. */

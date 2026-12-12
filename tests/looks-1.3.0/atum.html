@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>atum popup</title>
+<link rel="stylesheet" href="atum.css">
+<script>
+const q = new URLSearchParams(location.search);
+document.documentElement.setAttribute('data-bs-theme', q.get('theme') || 'light');
+document.documentElement.style.setProperty('--hue', '214');
+window.Joomla = { getOptions: () => ({ enabled: true, defaults: {} }), Text: { _: (k, d) => d || k } };
+window.__editor = { sel: '', out: null, getSelection() { return this.sel; }, replaceSelection(t) { this.out = t; } };
+</script>
+<script type="importmap">{"imports":{"editor-api":"./editor-api.js","joomla.dialog":"./dialog.js"}}</script>
+<script type="module">import(q.get('v') === '120' ? './insert120.js' : './insert.js');</script></head>
+<body class="admin com_content view-article layout-edit"><div class="container-fluid"><p>Editor page behind the popup.</p></div></body></html>

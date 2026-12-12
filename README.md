@@ -3,7 +3,7 @@
 A self-contained, sparkly video player for Joomla 5 and 6, by Chaotic Fish Design.
 One script, no dependencies. Its CSS lives inside the player (Shadow DOM), so it can't clash with your template.
 
-**Version:** 1.2.0 · **License:** GPL v2 or later · **Needs:** Joomla 5 or 6, PHP 8.2+
+**Version:** 1.3.0 · **License:** GPL v2 or later · **Needs:** Joomla 5 or 6, PHP 8.2+
 
 ## What's in the package
 
@@ -14,7 +14,7 @@ One script, no dependencies. Its CSS lives inside the player (Shadow DOM), so it
 
 ## Install
 
-1. **System → Install → Extensions**, upload `pkg_reelfishy-1.2.0.zip`.
+1. **System → Install → Extensions**, upload `pkg_reelfishy-1.3.0.zip`.
 2. That's it. On a first install both plugins are switched on for you:
    - *System - Reel Fishy*
    - *Button - Reel Fishy*
@@ -25,7 +25,7 @@ One script, no dependencies. Its CSS lives inside the player (Shadow DOM), so it
 
 Up to 1.0.1, Reel Fishy was called **Bioluminescence**. Joomla sees the renamed package as a new extension, so it installs beside the old one rather than over it. The installer takes care of the switch:
 
-1. Install `pkg_reelfishy-1.2.0.zip` (or any later version) as usual. If the old plugins are found, their settings are copied into Reel Fishy and the old plugins are switched off, so tags aren't turned into players twice. A yellow message says so.
+1. Install `pkg_reelfishy-1.3.0.zip` (or any later version) as usual. If the old plugins are found, their settings are copied into Reel Fishy and the old plugins are switched off, so tags aren't turned into players twice. A yellow message says so.
 2. **System → Manage → Extensions**, search for *Bioluminescence*, and uninstall the **package**. That removes both old plugins.
 
 Your `{reelfishy}` tags don't change. If you uninstall the old package first instead, nothing is lost but its settings; set them again in **System → Plugins → System - Reel Fishy**.
@@ -44,7 +44,7 @@ Click the **Reel Fishy** button. Where it lives depends on your editor:
 - **CodeMirror and Editor - None:** below the editor, with the Article, Image and Read More buttons.
 - **JCE:** also below the editor, with the other buttons. This is a guess from reading JCE's code; I haven't tested it in JCE.
 
-A popup opens with four groups: **Files**, **Look**, **Behavior** and **Advanced**. Everything starts at the plugin's settings, and only what you change is written into the tag (changed options are marked •). The tag builds itself at the bottom as you go.
+A popup opens with four groups: **Files**, **Look**, **Behavior** and **Advanced**. Everything starts at the plugin's settings, and only what you change is written into the tag (changed options are marked •). The tag builds itself at the bottom as you go; **Copy** beside it copies the tag, for places without the editor button (a Custom HTML module, say).
 
 - **Editing:** select an existing tag before clicking the button to open it in the popup. The button then says *Update tag*.
 - **Quick start:** select a video path or a YouTube / Vimeo / TikTok link first and it fills it in. A short TikTok link (`vm.tiktok.com/…`) is swapped for the full link automatically.
@@ -117,6 +117,7 @@ Every attribute except `src` is optional. Attributes override the plugin options
 | `previews` | `on` / `off` | Live seek-bar previews for local files |
 | `hover-preview` | `on` / `off` / `0:12` | A silent 6-second preview over the poster when a mouse rests on a video that hasn't played yet. A time starts the preview there (default: `start`, or the beginning). Video files only |
 | `frame-tools` | `on` / `off` | **Grab a frame** in the Share panel: step one frame back or forward, save the frame as a PNG. Video files only |
+| `look` | `clean-chaos` / `appropriate-chaos` | The player's look (see [Looks](#looks)). `chaos`, `chaotic` and anything else mean Clean Chaos |
 | `icons` | `fishy` / `classic` / `minimal` | Button style |
 | `sparkles` | `on` / `off` | Bursts and shimmer |
 | `resume` | `on` / `off` | Remember the visitor's place |
@@ -193,7 +194,7 @@ Put a YouTube, Vimeo or TikTok link in `src`, and the video plays in **their own
 
 ## Plugin options
 
-- **Basic:** sparkles, ambient glow, confetti, theater mode button, live seek previews, hover preview, frame tools, icon set, loading screen, play button image, loading screen image, loop, load videos (with the page / on click), resume, captions on, playback speeds
+- **Basic:** look (Clean Chaos or Appropriate Chaos), sparkles, ambient glow, confetti, theater mode button, live seek previews, hover preview, frame tools, icon set, loading screen, play button image, loading screen image, loop, load videos (with the page / on click), resume, captions on, playback speeds
 - **Transcript:** open by default, search lead-in seconds
 - **Captions and descriptions:** caption size and background (visitors can change both), audio description on by default
 - **End screen:** message, button 1 text and link, button 2 text and link, how many seconds before the end it fades in. All empty means no end screen
@@ -248,6 +249,11 @@ Put a YouTube, Vimeo or TikTok link in `src`, and the video plays in **their own
 - **Mini player:** when a playing video scrolls out of view, it docks to a corner. ✕ closes it, and the arrow scrolls back to the video.
 - **Carry-over:** if a video is playing when the visitor moves to another page, it reopens there in the corner at the same spot. It waits for one tap, because browsers block autoplay with sound. The arrow returns to the page the video came from, and ✕ forgets it.
 - **Picture-in-picture:** the browser's floating video, in Chrome, Edge, and Safari.
+- <a id="looks"></a>**Looks:** two looks, picked in the plugin for the whole site and per video with `look`.
+  - **Clean Chaos** (the default) is the player as it has always looked: dark, with the ambient glow, in your accent colours.
+  - **Appropriate Chaos** is cream paper and ink: 3px ink borders, hard offset shadows in the Chaotic Fish Design colours (orange, purple, teal, yellow), a striped orange progress bar, hand-written titles on the end screen and playlist, and small tilts on menus, hotspots and end screen buttons that straighten when you point at them. It stays cream on a dark page or in dark mode. The video picture and its captions don't change. Its colours are fixed, so the plugin's accent colours don't apply to it, and the ambient glow is off.
+  - **Older names:** `chaos` and `chaotic` (the names other CFD extensions used) and any unknown value mean Clean Chaos, so nothing saved can break.
+  - **Fonts:** Appropriate Chaos asks for Caveat (titles), Space Mono (labels and numbers) and Atkinson Hyperlegible (text), through the CFD page kit's `--font-voice`, `--font-mono` and `--font-ui` if your template sets them. Reel Fishy doesn't load fonts itself, so without them it falls back to the visitor's handwriting, monospace and system fonts. To get the real ones, load them in your template, for example from Google Fonts: `https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&family=Space+Mono:wght@700&display=swap`. Loading from Google sends visitors' addresses to Google; you can download the same three fonts (all under the SIL Open Font License) and host them yourself instead.
 - **Resume, chapters, captions, fullscreen**, and an icon set API: `ReelFishy.registerIcons(name, map)`.
 
 ### Keyboard
@@ -338,6 +344,14 @@ player.load({ src, poster, captions, descriptions, chapters, transcript, thumbna
 **Server side.** Every rendered player fires the Joomla event `onReelFishyRender`, with `context`, `itemId`, `itemTitle` and `attributes`. A plugin can listen for it to index which videos and transcripts appear on which pages.
 
 ## Changelog
+
+### 1.3.0
+- **Looks:** a new *Look* setting (plugin, popup and `look` attribute). **Clean Chaos** is today's player, unchanged, and stays the default. **Appropriate Chaos** is new: cream paper, ink borders, hard offset shadows in the CFD colours, a striped progress bar and hand-written titles, always cream even on a dark page. See [Looks](#looks).
+- `chaos`, `chaotic` and unknown look values fall back to Clean Chaos.
+- Confetti and sparkles take their colours from the player, so they use the brand colours in Appropriate Chaos (no change in Clean Chaos).
+- Keyboard focus rings go through a `--rf-focus` colour (Clean Chaos: the same yellow as before; Appropriate Chaos: purple, which shows on paper).
+- **Editor popup in dark mode (fix):** with the admin in dark mode, the popup had a white background with white labels, and grey groups with faded text. It now follows Joomla's dark mode properly. Light mode now shows plain white groups and dark group headings: Joomla's admin template had been tinting the groups and colouring their headings blue. Matches the shared CFD popup style (as in Chaos Filet 1.4.0).
+- **Editor popup: Copy.** A **Copy** button beside *Your tag* copies the tag, for a Custom HTML module, a field without editor buttons, or a support message. If the browser won't allow copying, the tag is selected so you can copy it yourself. If the editor won't take the tag, the popup copies it and says so.
 
 ### 1.2.0
 - **Hover preview:** with a mouse, a video that hasn't been played yet shows a silent 6-second preview over its poster. Site option *Hover preview*, tag attribute `hover-preview` (`on`, `off`, or a start time). Video files only.
@@ -539,3 +553,11 @@ player.load({ src, poster, captions, descriptions, chapters, transcript, thumbna
 86. Play a local video, pause it, and press `.` a few times: it moves one frame at a time; `,` goes back. Open Share: **Grab a frame** is there; ‹ Frame and Frame › do the same.
 87. Press **Save frame**: a PNG of the current frame downloads, full size, named after the video and time. On a YouTube video, Grab a frame isn't in the Share panel.
 88. Turn off *Frame tools* in the plugin: Grab a frame is gone, and `,` and `.` do nothing.
+89. Add `look="appropriate-chaos"` to a tag. The player turns cream with ink borders and an orange offset shadow; the progress bar is striped orange; menus, hotspots and end screen buttons are slightly tilted and straighten when you point at them. Switch your computer to dark mode: it stays cream.
+90. Set the plugin's *Look* to Appropriate Chaos: every video without its own `look` changes. Give one tag `look="clean-chaos"`: that one stays dark.
+91. Give tags `look="chaos"`, `look="chaotic"` and `look="nonsense"`: all three look exactly like a tag with no look.
+92. In the editor, select a tag with `look="chaotic"` and open Reel Fishy: the Look field shows Clean Chaos.
+93. With reduced motion turned on, nothing in Appropriate Chaos animates; tilted items stay still.
+94. Tab through an Appropriate Chaos player: every focused control has a visible purple ring.
+95. Switch the admin to dark mode and open Reel Fishy in an article: dark background, readable labels and hints, no grey groups. Switch back to light: white background, plain white groups.
+96. In the popup, add a video and press **Copy** next to *Your tag*: it reads *Copied* for a moment, and pasting into a Custom HTML module gives the tag.

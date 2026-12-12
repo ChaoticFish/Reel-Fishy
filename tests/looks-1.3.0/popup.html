@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>popup</title>
+<script>
+const q = new URLSearchParams(location.search);
+window.Joomla = { getOptions: () => ({ enabled: true, defaults: q.get('site') ? { look: q.get('site') } : {} }), Text: { _: (k, d) => d || k } };
+window.__editor = { sel: q.get('sel') || '', out: null, getSelection() { return this.sel; }, replaceSelection(t) { this.out = t; } };
+</script>
+<script type="importmap">{"imports":{"editor-api":"./editor-api.js","joomla.dialog":"./dialog.js"}}</script>
+<script type="module" src="./insert.js"></script></head><body></body></html>

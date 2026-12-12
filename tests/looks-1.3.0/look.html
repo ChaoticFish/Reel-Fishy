@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>look test</title>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('site')) window.ReelFishyDefaults = { look: q.get('site') };
+document.write(`<script src="${q.get('js') || 'rf130'}.min.js"><\/script>`);
+</script>
+<style>body{margin:0;padding:20px;background:var(--pg,#fff)}</style></head><body>
+<script>document.write(`<reel-fishy id="A" ${q.get('look') !== null ? `look="${q.get('look').replace(/"/g, '')}"` : ''} src="kitty.mp4" poster="poster.jpg" captions="cap.vtt" chapters="chap.vtt" hotspots="hot.vtt" label="Morning shift" video-id="m" transcript-open="on" resume="off" ${q.get('hp') ? '' : 'hover-preview="off"'} end-message="Want to meet her?" end-button="Book a visit" end-url="/visit" end-button-2="Email us" end-url-2="mailto:hi@example.com"></reel-fishy>`);</script>
+<script>
+if (q.get('dark')) document.documentElement.style.setProperty('--pg', '#111');
+</script>
+</body></html>

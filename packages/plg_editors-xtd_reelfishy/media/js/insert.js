@@ -1,5 +1,5 @@
 /**
- * Reel Fishy — editor button popup, v1.2.0
+ * Reel Fishy — editor button popup, v1.3.0
  * (C) 2026 Chaotic Fish Design · GPL-2.0-or-later
  *
  * Builds a {reelfishy} tag. Every control starts at the site's plugin settings,
@@ -11,6 +11,10 @@
  *
  * Look: a native <dialog> in the plain, light style of the Chaos Filet button,
  * using the admin template's own Bootstrap colours (so dark mode follows along).
+ * Atum names its colours without Bootstrap's bs- prefix (--body-bg), so each colour
+ * tries the --bs- name, then Atum's name, then a plain fallback (shared popup style, rule 3). The groups are
+ * <details>, which Atum styles site-wide, so .rfp-sec resets its background, margin,
+ * padding and heading colour.
  */
 // eslint-disable-next-line import/no-unresolved
 import { JoomlaEditorButton } from 'editor-api';
@@ -19,7 +23,7 @@ import JoomlaDialog from 'joomla.dialog';
 
 const OPT = (window.Joomla && Joomla.getOptions && Joomla.getOptions('plg_editors-xtd_reelfishy')) || {};
 const SITE = Object.assign({
-  icons: 'fishy', sparkles: true, loader: 'auto', 'play-image': '', 'loader-image': '',
+  icons: 'fishy', look: 'clean-chaos', sparkles: true, loader: 'auto', 'play-image': '', 'loader-image': '',
   'transcript-open': false, 'captions-on': false, resume: true, mini: true, dock: 'right',
   'carry-over': true, pip: true, speeds: '0.5,0.75,1,1.25,1.5,2', 'search-offset': 3, loop: false, lazy: false, aspect: 'auto',
   'descriptions-on': false, glow: true, confetti: true, theater: true, previews: true, 'hover-preview': true, 'frame-tools': true, 'end-lead': 2, 'end-screen': true, 'end-message': '', 'end-button': '', 'end-url': '', 'end-button-2': '', 'end-url-2': '',
@@ -93,6 +97,7 @@ const FIELDS = [
   ['transcript-file', 'text', 'files', 'TRANSCRIPT_FILE', 'Transcript to download', { hint: 'files/videos/clip-transcript.pdf', help: ['TRANSCRIPT_FILE_HINT', 'TXT, DOC, DOCX or PDF. Adds a Download transcript button; it isn\'t searchable.'], browse: 'doc' }],
   ['label', 'text', 'files', 'LABEL', 'Name for screen readers', { help: ['LABEL_HINT', 'e.g. Barn tour. Read out as Barn tour video player.'] }],
 
+  ['look', 'select', 'look', 'LOOK', 'Look', { options: [['clean-chaos', 'LOOK_CLEAN', 'Clean Chaos'], ['appropriate-chaos', 'LOOK_APPROPRIATE', 'Appropriate Chaos']], help: ['LOOK_HINT', 'Clean Chaos: the dark player with the glow. Appropriate Chaos: cream paper, ink borders and hand-written titles.'] }],
   ['icons', 'select', 'look', 'ICONS', 'Icon set', { options: [['fishy', 'ICONS_FISHY', 'Fishy (wrasse)'], ['classic', 'ICONS_CLASSIC', 'Classic'], ['minimal', 'ICONS_MINIMAL', 'Minimal']] }],
   ['glow', 'bool', 'look', 'GLOW', 'Ambient glow'],
   ['confetti', 'bool', 'look', 'CONFETTI', 'Confetti at the end'],
@@ -134,72 +139,74 @@ const GROUPS = [['files', 'GROUP_FILES', 'Files'], ['look', 'GROUP_LOOK', 'Look'
 
 /* Plain and light, after the Chaos Filet button. Colours come from the admin
    template's Bootstrap variables, with Filet's values as the fallback. */
-const CSS = `.rfp{background:var(--bs-body-bg,#fff);border:1px solid var(--bs-border-color,#ccc);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.25);color:var(--bs-body-color,#212529);font-family:inherit;max-height:min(90vh,860px);max-width:640px;padding:0;width:92%}
+const CSS = `.rfp{background:var(--bs-body-bg,var(--body-bg,#fff));border:1px solid var(--bs-border-color,var(--border-color,#ccc));border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.25);color:var(--bs-body-color,var(--body-color,#212529));font-family:inherit;max-height:min(90vh,860px);max-width:640px;padding:0;width:92%}
 .rfp[open]{display:flex;flex-direction:column}
 .rfp::backdrop{background:rgba(0,0,0,.45)}
 .rfp *{box-sizing:border-box}
 .rfp-head{align-items:center;display:flex;gap:12px;justify-content:space-between;padding:1.25rem 1.25rem .75rem}
-.rfp-head h3{font-size:1.1rem;font-weight:600;margin:0}
+.rfp-head h3{color:inherit;font-size:1.1rem;font-weight:600;margin:0}
 .rfp-x{align-items:center;background:none;border:0;border-radius:6px;color:inherit;cursor:pointer;display:flex;flex:none;font-size:1.4rem;height:32px;justify-content:center;line-height:1;opacity:.6;padding:0;width:32px}
-.rfp-x:hover{background:var(--bs-tertiary-bg,rgba(0,0,0,.06));opacity:1}
+.rfp-x:hover,.rfp-x:focus-visible{background:var(--bs-tertiary-bg,var(--tertiary-bg,rgba(0,0,0,.06)));opacity:1}
 .rfp-body{display:flex;flex:1;flex-direction:column;gap:.75rem;min-height:0;overflow-y:auto;padding:0 1.25rem 1rem}
-.rfp-note{background:var(--bs-warning-bg-subtle,#fff3cd);border-radius:6px;color:var(--bs-warning-text-emphasis,#664d03);font-size:.88em;margin:0;padding:.6rem .8rem}
-.rfp-hint{color:var(--bs-secondary-color,#6c757d);font-size:.85em;margin:0}
-.rfp-sec{border:1px solid var(--bs-border-color,#dee2e6);border-radius:6px}
-.rfp-sec>summary{align-items:center;cursor:pointer;display:flex;font-size:.95em;font-weight:600;gap:.5rem;list-style:none;padding:.65rem .9rem;user-select:none}
+.rfp-note{background:var(--bs-warning-bg-subtle,var(--warning-bg-subtle,#fff3cd));border-radius:6px;color:var(--bs-warning-text-emphasis,var(--warning-text-emphasis,#664d03));font-size:.88em;margin:0;padding:.6rem .8rem}
+.rfp-hint{color:var(--bs-secondary-color,var(--secondary-color,#6c757d));font-size:.85em;margin:0}
+.rfp-sec{background:none;border:1px solid var(--bs-border-color,var(--border-color,#dee2e6));border-radius:6px;margin:0;padding:0}
+.rfp-sec>summary{align-items:center;color:inherit;cursor:pointer;display:flex;font-size:.95em;font-weight:600;gap:.5rem;list-style:none;padding:.65rem .9rem;user-select:none}
+.rfp-sec>summary~*{margin-top:0}
 .rfp-sec>summary::-webkit-details-marker{display:none}
 .rfp-sec>summary::before{content:"▸";display:inline-block;font-size:.8em;opacity:.6;transition:transform .15s}
 .rfp-sec[open]>summary::before{transform:rotate(90deg)}
-.rfp-sec[open]>summary{border-bottom:1px solid var(--bs-border-color,#dee2e6)}
+.rfp-sec[open]>summary{border-bottom:1px solid var(--bs-border-color,var(--border-color,#dee2e6))}
 .rfp-count{background:#05b5c3;border-radius:999px;color:#fff;font-size:.72rem;font-weight:700;line-height:1.5;padding:0 .5rem}
 .rfp-grid{display:grid;gap:.9rem 1rem;grid-template-columns:repeat(2,minmax(0,1fr));padding:.9rem}
 .rfp-field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
 .rfp-field[hidden]{display:none}
 .rfp-wide{grid-column:1/-1}
 .rfp-field>label{font-size:.92em;font-weight:600;margin:0}
-.rfp-check{align-items:center;flex-direction:row;gap:.5rem}
+.rfp-check{align-items:center;flex-direction:row;flex-wrap:wrap;gap:.2rem .5rem}
 .rfp-check>label{font-weight:400}
 .rfp-check input{flex:none;height:1.05em;margin:0;width:1.05em}
-.rfp-check .rfp-hint{flex-basis:100%}
+.rfp-check .rfp-hint{flex-basis:100%;padding-left:1.55em}
 .rfp-checks{display:grid;gap:.55rem 1rem;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
 .rfp-changed>label::after{color:#05b5c3;content:" •";font-weight:700}
 .rfp-row{display:flex;gap:.5rem}
 .rfp-row>input{flex:1;min-width:0}
 .rfp-browse{flex:none;white-space:nowrap}
-.rfp-tagbox{border-top:1px solid var(--bs-border-color,#dee2e6);display:flex;flex-direction:column;gap:.35rem;padding:.75rem 1.25rem}
+.rfp-tagbar{align-items:center;display:flex;gap:.5rem;justify-content:space-between}
+.rfp-tagbox{border-top:1px solid var(--bs-border-color,var(--border-color,#dee2e6));display:flex;flex-direction:column;gap:.35rem;padding:.75rem 1.25rem}
 .rfp-tag{background:#1b1b2b;border-radius:6px;color:#f5f7ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;margin:0;max-height:7em;overflow:auto;overflow-wrap:anywhere;padding:.6rem .75rem;white-space:pre-wrap}
-.rfp-pl{border:1px solid var(--bs-border-color,#dee2e6);border-radius:8px;display:flex;flex-direction:column;gap:.6rem;padding:.7rem .9rem}
+.rfp-pl{border:1px solid var(--bs-border-color,var(--border-color,#dee2e6));border-radius:8px;display:flex;flex-direction:column;gap:.6rem;padding:.7rem .9rem}
 .rfp-pl-on{font-weight:600}
 .rfp-pl-body{display:flex;flex-direction:column;gap:.6rem}
 .rfp-pl-body[hidden]{display:none}
 .rfp-pl-list{counter-reset:pl;display:flex;flex-direction:column;gap:.25rem;margin:0;padding:0}
 .rfp-pl-list:empty{display:none}
 .rfp-pl-list li{align-items:center;counter-increment:pl;display:flex;gap:.25rem}
-.rfp-pl-list li::before{color:var(--bs-secondary-color,#6c757d);content:counter(pl);font-size:.85em;font-variant-numeric:tabular-nums;min-width:1.4em}
+.rfp-pl-list li::before{color:var(--bs-secondary-color,var(--secondary-color,#6c757d));content:counter(pl);font-size:.85em;font-variant-numeric:tabular-nums;min-width:1.4em}
 .rfp-pl-list li.is-editing .rfp-pl-name{font-weight:700}
 .rfp-pl-list .btn{line-height:1;padding:.15rem .4rem}
 .rfp-pl-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rfp-pl-actions{display:flex;gap:.5rem}
-.rfp-err{color:var(--bs-danger-text-emphasis,#a33);font-size:.85em;margin:0}
+.rfp-err{color:var(--bs-danger-text-emphasis,var(--danger-text-emphasis,#a33));font-size:.85em;margin:0}
 .rfp-foot{align-items:center;display:flex;flex-wrap:wrap;gap:8px;padding:0 1.25rem 1.25rem}
 .rfp-foot .btn{white-space:nowrap}
 .rfp-foot .rfp-reset{margin-right:auto;padding-left:0;padding-right:0}
 .rfp-picker{display:flex;flex-direction:column;gap:.9rem;padding-top:.25rem}
 .rfp-bar{align-items:center;display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 .rfp-crumb{align-items:center;display:flex;flex-wrap:wrap;font-size:.88em;gap:.25rem;min-width:0}
-.rfp-crumb button{background:none;border:0;color:var(--bs-link-color,#0d6efd);cursor:pointer;padding:0}
+.rfp-crumb button{background:none;border:0;color:var(--bs-link-color,var(--link-color,#0d6efd));cursor:pointer;padding:0}
 .rfp-crumb button:hover{text-decoration:underline}
 .rfp-crumb span{opacity:.5}
 .rfp-files{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
-.rfp-item{align-items:center;background:var(--bs-tertiary-bg,#f8f9fa);border:1px solid transparent;border-radius:6px;color:inherit;cursor:pointer;display:flex;flex-direction:column;font:inherit;gap:.35rem;min-width:0;padding:.6rem .4rem}
+.rfp-item{align-items:center;background:var(--bs-tertiary-bg,var(--tertiary-bg,#f8f9fa));border:1px solid transparent;border-radius:6px;color:inherit;cursor:pointer;display:flex;flex-direction:column;font:inherit;gap:.35rem;min-width:0;padding:.6rem .4rem}
 .rfp-item:hover{border-color:#05b5c3}
 .rfp-item:focus-visible{outline:2px solid #05b5c3;outline-offset:1px}
 .rfp-item svg{height:40px;opacity:.75;width:40px}
 .rfp-item img{border-radius:4px;height:64px;object-fit:cover;width:100%}
 .rfp-item.rfp-svgthumb img{object-fit:contain}
 .rfp-name{font-size:.8em;line-height:1.3;overflow:hidden;text-align:center;text-overflow:ellipsis;white-space:nowrap;width:100%}
-.rfp-status{color:var(--bs-secondary-color,#6c757d);font-size:.9em;margin:0;padding:1.5rem 0;text-align:center}
-.rfp-status.is-error{color:var(--bs-danger-text-emphasis,#a33)}
+.rfp-status{color:var(--bs-secondary-color,var(--secondary-color,#6c757d));font-size:.9em;margin:0;padding:1.5rem 0;text-align:center}
+.rfp-status.is-error{color:var(--bs-danger-text-emphasis,var(--danger-text-emphasis,#a33))}
 @media (max-width: 560px) {
   .rfp-checks,
   .rfp-grid {
@@ -298,6 +305,8 @@ function open(editor) {
   const picked = parseTag(sel);
   const start = picked.found ? Object.assign({}, picked.attrs) : {};
   if (picked.playlist) ITEM.forEach((k) => { delete start[k]; });
+  // older or loose look names (chaos, chaotic, appropriate) show as the look they mean
+  if ('look' in start) start.look = /^\s*appropriate([-_ ]?chaos)?\s*$/i.test(start.look) ? 'appropriate-chaos' : 'clean-chaos';
   if (!picked.found && (VIDEO.test(picked.text || '') || hostedKind(picked.text))) start.src = picked.text;
 
   const dlg = el('dialog', 'rfp');
@@ -488,7 +497,38 @@ function open(editor) {
   const tagOut = el('pre', 'rfp-tag');
   tagOut.setAttribute('aria-live', 'polite');
   tagOut.setAttribute('aria-label', T('TAG', 'Your tag'));
-  tagbox.append(el('span', 'rfp-hint', T('TAG', 'Your tag')), tagOut, err);
+  // Copy (shared popup style, rule 18): for a Custom HTML module, a field without editor buttons, or a support message
+  const tagbar = el('div', 'rfp-tagbar');
+  const bCopy = el('button', 'btn btn-sm btn-outline-secondary', T('COPY', 'Copy'));
+  bCopy.type = 'button';
+  bCopy.disabled = true;
+  const copyErr = el('p', 'rfp-err', T('COPY_FAIL', 'Couldn\'t copy. Select the tag and copy it by hand.'));
+  copyErr.hidden = true;
+  const copyLive = el('span', 'visually-hidden');
+  copyLive.setAttribute('aria-live', 'polite');
+  tagbar.append(el('span', 'rfp-hint', T('TAG', 'Your tag')), bCopy);
+  tagbox.append(tagbar, tagOut, err, copyErr, copyLive);
+  let copyTimer = 0;
+  const copyTag = async () => {
+    copyErr.hidden = true;
+    try {
+      await navigator.clipboard.writeText(tagOut.textContent);
+      bCopy.textContent = T('COPIED', 'Copied');
+      copyLive.textContent = T('COPIED', 'Copied');
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { bCopy.textContent = T('COPY', 'Copy'); copyLive.textContent = ''; }, 1800);
+      return true;
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(tagOut);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      copyErr.hidden = false;
+      return false;
+    }
+  };
+  bCopy.addEventListener('click', copyTag);
 
   const foot = el('div', 'rfp-foot');
   const bReset = el('button', 'btn btn-link btn-sm rfp-reset', T('RESET', 'Reset to site settings'));
@@ -588,6 +628,7 @@ function open(editor) {
     TRACKS.forEach((n) => { ctl[n].input.classList.toggle('is-invalid', /(^|;)\s*xx:/i.test(ctl[n].input.value)); });
     tagOut.textContent = tag();
     if (clean(ctl.src.input.value) || (plOn.checked && plist.length)) err.hidden = true;
+    bCopy.disabled = plOn.checked ? !plItems().length : !clean(ctl.src.input.value);
     bInsert.textContent = plOn.checked ? T(picked.playlist ? 'PL_UPDATE' : 'PL_INSERT', picked.playlist ? 'Update playlist' : 'Insert playlist') : T(picked.found ? 'UPDATE' : 'INSERT', picked.found ? 'Update tag' : 'Insert video');
   };
   form.addEventListener('input', refresh);
@@ -870,12 +911,18 @@ function open(editor) {
   x.addEventListener('click', close);
   bCancel.addEventListener('click', close);
   bReset.addEventListener('click', reset);
+  // if the editor refuses the tag, copy it instead and say so (shared popup style, rule 18)
+  const put = async (text) => {
+    try { editor.replaceSelection(text); close(); return; } catch (e) { /* fall through */ }
+    const copied = await copyTag();
+    if (window.Joomla && Joomla.renderMessages) {
+      Joomla.renderMessages({ warning: [copied ? T('INSERT_FAIL_COPIED', 'The editor didn\'t take the tag, so it\'s been copied. Paste it where you want the video.') : T('INSERT_FAIL', 'The editor didn\'t take the tag. Copy it from the popup and paste it where you want the video.')] });
+    }
+  };
   bInsert.addEventListener('click', () => {
     if (plOn.checked) {
       if (!plItems().length) { err.hidden = false; ctl.src.input.focus(); return; }
-      const t = tag();
-      editor.replaceSelection(htmlOut(t));
-      close();
+      put(htmlOut(tag()));
       return;
     }
     if (!clean(ctl.src.input.value)) {
@@ -883,8 +930,7 @@ function open(editor) {
       ctl.src.input.focus();
       return;
     }
-    editor.replaceSelection(tag());
-    close();
+    put(tag());
   });
 
   dlg.showModal();

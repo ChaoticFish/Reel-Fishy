@@ -7,7 +7,7 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>weirdideas@chaoticfishdesign.com</authorEmail>
 	<authorUrl>https://chaoticfishdesign.com</authorUrl>
-	<version>1.2.0</version>
+	<version>1.3.0</version>
 	<description>PLG_EDITORS_XTD_REELFISHY_XML_DESCRIPTION</description>
 	<namespace path="src">ChaoticFishDesign\Plugin\EditorsXtd\ReelFishy</namespace>
 	<files>
